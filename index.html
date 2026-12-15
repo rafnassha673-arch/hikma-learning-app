@@ -22,6 +22,12 @@
   --muted: #7C847D;
   --border: #E8EBE6;
   --radius: 18px;
+  --correct-bg: #E6F4EA;
+  --correct-border: #2E7D32;
+  --correct-text: #1B5E20;
+  --wrong-bg: #FDECEC;
+  --wrong-border: #C62828;
+  --wrong-text: #8E1B1B;
 }
 
 * {
@@ -293,6 +299,11 @@ button {
   background: var(--surface);
   border: 1px solid var(--border);
   text-align: left;
+  transition: transform 0.15s ease;
+}
+
+.chapter-card:active {
+  transform: scale(0.985);
 }
 
 .chapter-number {
@@ -309,9 +320,15 @@ button {
   flex-shrink: 0;
 }
 
-.chapter-title {
+.chapter-meta {
   flex: 1;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chapter-title {
   font-family: 'Noto Sans Malayalam', 'Noto Naskh Arabic', sans-serif;
   font-size: 14px;
   font-weight: 500;
@@ -326,6 +343,20 @@ button {
   text-align: right;
 }
 
+.chapter-badge {
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+
+.chapter-title.arabic + .chapter-badge {
+  align-self: flex-end;
+}
+
 .chapter-card svg {
   width: 17px;
   height: 17px;
@@ -333,7 +364,7 @@ button {
   flex-shrink: 0;
 }
 
-/* CHAPTER DETAIL */
+/* CHAPTER DETAIL & PLACEHOLDER */
 
 .detail-box {
   padding: 24px 18px;
@@ -366,6 +397,267 @@ button {
   color: var(--muted);
   margin-top: 12px;
   line-height: 1.8;
+}
+
+/* QUIZ SECTION */
+
+.quiz-header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px 18px;
+  margin-bottom: 16px;
+}
+
+.quiz-eyebrow {
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  margin-bottom: 8px;
+}
+
+.quiz-chapter-title {
+  font-family: 'Noto Sans Malayalam', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.quiz-chapter-title.arabic {
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 24px;
+  direction: rtl;
+  text-align: right;
+}
+
+.quiz-stats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.quiz-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: var(--background);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.stat-pill.correct {
+  background: var(--correct-bg);
+  color: var(--correct-text);
+  border-color: #C8E6C9;
+}
+
+.stat-pill.wrong {
+  background: var(--wrong-bg);
+  color: var(--wrong-text);
+  border-color: #FFCDD2;
+}
+
+.reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 20px;
+}
+
+.reset-btn:active {
+  background: var(--primary-light);
+}
+
+.quiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.quiz-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 18px 16px;
+}
+
+.question-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  margin-bottom: 14px;
+}
+
+.question-num {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.question-text {
+  font-family: 'Noto Sans Malayalam', sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.75;
+  color: var(--text);
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.option-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 13px;
+  border-radius: 13px;
+  background: #FAFBF9;
+  border: 1.5px solid var(--border);
+  text-align: left;
+  color: var(--text);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease, opacity 0.15s ease;
+}
+
+.option-btn:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.option-letter {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.option-text {
+  flex: 1;
+  font-family: 'Noto Sans Malayalam', sans-serif;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.quiz-card.answered .option-btn {
+  cursor: default;
+}
+
+.quiz-card.answered .option-btn:not(.correct):not(.wrong) {
+  opacity: 0.58;
+}
+
+.option-btn.correct {
+  background: var(--correct-bg);
+  border-color: var(--correct-border);
+  color: var(--correct-text);
+  opacity: 1;
+}
+
+.option-btn.correct .option-letter {
+  background: var(--correct-border);
+  border-color: var(--correct-border);
+  color: #FFFFFF;
+}
+
+.option-btn.wrong {
+  background: var(--wrong-bg);
+  border-color: var(--wrong-border);
+  color: var(--wrong-text);
+  opacity: 1;
+}
+
+.option-btn.wrong .option-letter {
+  background: var(--wrong-border);
+  border-color: var(--wrong-border);
+  color: #FFFFFF;
+}
+
+/* QUIZ SUMMARY */
+
+.quiz-summary {
+  margin-top: 18px;
+  padding: 22px 18px;
+  background: var(--primary);
+  color: #FFFFFF;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.quiz-summary .summary-label {
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  opacity: 0.78;
+}
+
+.quiz-summary .summary-score {
+  font-size: 32px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.quiz-summary .summary-msg {
+  font-family: 'Noto Sans Malayalam', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.7;
+  margin-top: 8px;
+  opacity: 0.92;
+}
+
+.summary-retry-btn {
+  margin-top: 16px;
+  padding: 11px 22px;
+  border-radius: 12px;
+  border: none;
+  background: #FFFFFF;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.summary-retry-btn:active {
+  transform: scale(0.98);
 }
 
 /* FOOTER */
@@ -424,9 +716,11 @@ button {
   </div>
 </header>
 
-<!-- HOME PAGE -->
+<!-- MAIN -->
 
 <main class="main">
+
+<!-- HOME PAGE -->
 
 <section id="homePage" class="page active">
 
@@ -475,30 +769,7 @@ button {
     അധ്യായങ്ങളിലേക്ക്
   </button>
 
-  <div class="detail-box">
-
-    <div class="detail-icon">
-      <svg width="42" height="42" viewBox="0 0 24 24"
-        fill="none" stroke="currentColor"
-        stroke-width="1.5" stroke-linecap="round"
-        stroke-linejoin="round">
-        <path d="M4 4.5h16v15H4z"/>
-        <path d="M8 9h8M8 12h8M8 15h5"/>
-      </svg>
-    </div>
-
-    <h2 id="detailTitle"></h2>
-
-    <p>
-      ഈ അധ്യായത്തിലെ Question Bank
-      പിന്നീട് ഇവിടെ ചേർക്കുന്നതാണ്.
-    </p>
-
-    <p>
-      Questions & Answers coming soon.
-    </p>
-
-  </div>
+  <div id="detailContent"></div>
 
 </section>
 
@@ -510,6 +781,15 @@ button {
 </footer>
 
 </div>
+
+<!-- QUESTION BANK FILES (ONE PER SUBJECT) -->
+
+<script>window.questionBank = {};</script>
+<script src="./fiqh.js"></script>
+<script src="./tareekh.js"></script>
+<script src="./durus.js"></script>
+<script src="./tajweed.js"></script>
+<script src="./lisan.js"></script>
 
 <script>
 
@@ -628,6 +908,8 @@ const subjects = [
 
 ];
 
+const questionBank = window.questionBank || {};
+
 /* ICONS */
 
 const icons = {
@@ -654,11 +936,13 @@ const colors = [
   {bg:"#E5EEF3", color:"#426E8B"}
 ];
 
+const optionLetters = ["A", "B", "C", "D"];
+
 /* RENDER HOME */
 
 const subjectList = document.getElementById("subjectList");
 
-subjects.forEach((subject,index) => {
+subjects.forEach((subject, index) => {
 
   const color = colors[index];
 
@@ -718,24 +1002,24 @@ function renderChapters(subject) {
 
   currentSubject = subject;
 
-  document.getElementById("subjectTitle").textContent =
-    subject.name;
-
+  document.getElementById("subjectTitle").textContent = subject.name;
   document.getElementById("chapterCount").textContent =
     subject.chapters.length + " അധ്യായങ്ങൾ";
 
   const chapterList = document.getElementById("chapterList");
-
   chapterList.innerHTML = "";
 
-  subject.chapters.forEach((chapter,index) => {
+  subject.chapters.forEach((chapter, index) => {
 
     const card = document.createElement("button");
     card.className = "chapter-card";
 
     const number = document.createElement("div");
     number.className = "chapter-number";
-    number.textContent = String(index + 1).padStart(2,"0");
+    number.textContent = String(index + 1).padStart(2, "0");
+
+    const meta = document.createElement("div");
+    meta.className = "chapter-meta";
 
     const title = document.createElement("div");
     title.className = "chapter-title";
@@ -746,27 +1030,38 @@ function renderChapters(subject) {
     }
 
     title.textContent = chapter;
+    meta.appendChild(title);
+
+    const bankKey = `${subject.id}_${index + 1}`;
+    const questions = questionBank[bankKey];
+
+    if (questions && questions.length > 0) {
+      const badge = document.createElement("span");
+      badge.className = "chapter-badge";
+      badge.textContent = `${questions.length} ചോദ്യങ്ങൾ`;
+      meta.appendChild(badge);
+    }
 
     const arrow = document.createElementNS(
       "http://www.w3.org/2000/svg",
       "svg"
     );
 
-    arrow.setAttribute("viewBox","0 0 24 24");
-    arrow.setAttribute("fill","none");
-    arrow.setAttribute("stroke","currentColor");
-    arrow.setAttribute("stroke-width","1.8");
-    arrow.setAttribute("stroke-linecap","round");
-    arrow.setAttribute("stroke-linejoin","round");
+    arrow.setAttribute("viewBox", "0 0 24 24");
+    arrow.setAttribute("fill", "none");
+    arrow.setAttribute("stroke", "currentColor");
+    arrow.setAttribute("stroke-width", "1.8");
+    arrow.setAttribute("stroke-linecap", "round");
+    arrow.setAttribute("stroke-linejoin", "round");
 
     arrow.innerHTML = `<path d="M9 18l6-6-6-6"/>`;
 
     card.appendChild(number);
-    card.appendChild(title);
+    card.appendChild(meta);
     card.appendChild(arrow);
 
-    card.addEventListener("click",() => {
-      openChapter(chapter);
+    card.addEventListener("click", () => {
+      openChapter(chapter, index);
     });
 
     chapterList.appendChild(card);
@@ -775,20 +1070,245 @@ function renderChapters(subject) {
 
 }
 
-/* RENDER CHAPTER DETAIL */
+/* RENDER CHAPTER DETAIL / QUIZ */
 
-function renderChapterDetail(chapter, subject) {
+function renderChapterDetail(chapter, subject, chapterIndex) {
 
-  const detailTitle = document.getElementById("detailTitle");
-  detailTitle.textContent = chapter;
+  const detailContent = document.getElementById("detailContent");
+  detailContent.innerHTML = "";
 
-  if (subject && subject.id !== "tareekh") {
-    detailTitle.classList.add("arabic");
-    detailTitle.dir = "rtl";
-  } else {
-    detailTitle.classList.remove("arabic");
-    detailTitle.dir = "ltr";
+  const isArabic = subject && subject.id !== "tareekh";
+  const bankKey = subject ? `${subject.id}_${chapterIndex + 1}` : "";
+  const questions = questionBank[bankKey];
+
+  /* PLACEHOLDER IF NO QUESTIONS YET */
+
+  if (!questions || questions.length === 0) {
+    const box = document.createElement("div");
+    box.className = "detail-box";
+
+    box.innerHTML = `
+      <div class="detail-icon">
+        <svg width="42" height="42" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor"
+          stroke-width="1.5" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M4 4.5h16v15H4z"/>
+          <path d="M8 9h8M8 12h8M8 15h5"/>
+        </svg>
+      </div>
+    `;
+
+    const heading = document.createElement("h2");
+    heading.textContent = chapter;
+    if (isArabic) {
+      heading.classList.add("arabic");
+      heading.dir = "rtl";
+    }
+    box.appendChild(heading);
+
+    const p1 = document.createElement("p");
+    p1.textContent = "ഈ അധ്യായത്തിലെ Question Bank പിന്നീട് ഇവിടെ ചേർക്കുന്നതാണ്.";
+    box.appendChild(p1);
+
+    const p2 = document.createElement("p");
+    p2.textContent = "Questions & Answers coming soon.";
+    box.appendChild(p2);
+
+    detailContent.appendChild(box);
+    return;
   }
+
+  /* QUIZ STATE */
+
+  let correctCount = 0;
+  let wrongCount = 0;
+  let answeredCount = 0;
+  const totalQuestions = questions.length;
+
+  /* QUIZ HEADER */
+
+  const quizHeader = document.createElement("div");
+  quizHeader.className = "quiz-header";
+
+  const eyebrow = document.createElement("div");
+  eyebrow.className = "quiz-eyebrow";
+  eyebrow.textContent = `${subject.english} / CHAPTER ${String(chapterIndex + 1).padStart(2, "0")}`;
+
+  const titleEl = document.createElement("h2");
+  titleEl.className = "quiz-chapter-title";
+  titleEl.textContent = chapter;
+  if (isArabic) {
+    titleEl.classList.add("arabic");
+    titleEl.dir = "rtl";
+  }
+
+  const statsBar = document.createElement("div");
+  statsBar.className = "quiz-stats-bar";
+
+  const pills = document.createElement("div");
+  pills.className = "quiz-pills";
+
+  const totalPill = document.createElement("span");
+  totalPill.className = "stat-pill";
+  totalPill.textContent = `ആകെ: ${totalQuestions}`;
+
+  const correctPill = document.createElement("span");
+  correctPill.className = "stat-pill correct";
+  correctPill.textContent = "ശരി: 0";
+
+  const wrongPill = document.createElement("span");
+  wrongPill.className = "stat-pill wrong";
+  wrongPill.textContent = "തെറ്റ്: 0";
+
+  pills.appendChild(totalPill);
+  pills.appendChild(correctPill);
+  pills.appendChild(wrongPill);
+
+  const resetBtn = document.createElement("button");
+  resetBtn.className = "reset-btn";
+  resetBtn.textContent = "വീണ്ടും";
+  resetBtn.addEventListener("click", () => {
+    renderChapterDetail(chapter, subject, chapterIndex);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  statsBar.appendChild(pills);
+  statsBar.appendChild(resetBtn);
+
+  quizHeader.appendChild(eyebrow);
+  quizHeader.appendChild(titleEl);
+  quizHeader.appendChild(statsBar);
+  detailContent.appendChild(quizHeader);
+
+  /* QUIZ LIST */
+
+  const quizList = document.createElement("div");
+  quizList.className = "quiz-list";
+
+  const summarySlot = document.createElement("div");
+
+  function updateStats() {
+    correctPill.textContent = `ശരി: ${correctCount}`;
+    wrongPill.textContent = `തെറ്റ്: ${wrongCount}`;
+
+    if (answeredCount === totalQuestions) {
+      const percent = Math.round((correctCount / totalQuestions) * 100);
+      let message = "നന്നായി ശ്രമിച്ചു! ഒന്നുകൂടി പരിശീലിക്കൂ.";
+      if (percent >= 90) {
+        message = "അടിപൊളി! എല്ലാ കാര്യങ്ങളും കൃത്യമായി പഠിച്ചിട്ടുണ്ട്.";
+      } else if (percent >= 70) {
+        message = "മികച്ച പ്രകടനം! ചെറിയ തെറ്റുകൾ കൂടി ശ്രദ്ധിച്ചാൽ മതി.";
+      }
+
+      summarySlot.innerHTML = "";
+      const summary = document.createElement("div");
+      summary.className = "quiz-summary";
+
+      const label = document.createElement("div");
+      label.className = "summary-label";
+      label.textContent = "QUIZ COMPLETED";
+
+      const score = document.createElement("div");
+      score.className = "summary-score";
+      score.textContent = `${correctCount} / ${totalQuestions} (${percent}%)`;
+
+      const msg = document.createElement("div");
+      msg.className = "summary-msg";
+      msg.textContent = message;
+
+      const retryBtn = document.createElement("button");
+      retryBtn.className = "summary-retry-btn";
+      retryBtn.textContent = "വീണ്ടും പരിശീലിക്കാം";
+      retryBtn.addEventListener("click", () => {
+        renderChapterDetail(chapter, subject, chapterIndex);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      summary.appendChild(label);
+      summary.appendChild(score);
+      summary.appendChild(msg);
+      summary.appendChild(retryBtn);
+      summarySlot.appendChild(summary);
+    }
+  }
+
+  questions.forEach((item, qIndex) => {
+
+    const card = document.createElement("div");
+    card.className = "quiz-card";
+
+    const qRow = document.createElement("div");
+    qRow.className = "question-row";
+
+    const qNum = document.createElement("div");
+    qNum.className = "question-num";
+    qNum.textContent = String(qIndex + 1).padStart(2, "0");
+
+    const qText = document.createElement("div");
+    qText.className = "question-text";
+    qText.textContent = item.q;
+
+    qRow.appendChild(qNum);
+    qRow.appendChild(qText);
+    card.appendChild(qRow);
+
+    const optionsList = document.createElement("div");
+    optionsList.className = "options-list";
+
+    const optionButtons = [];
+
+    item.options.forEach((optText, optIndex) => {
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+
+      const letter = document.createElement("span");
+      letter.className = "option-letter";
+      letter.textContent = optionLetters[optIndex];
+
+      const text = document.createElement("span");
+      text.className = "option-text";
+      text.textContent = optText;
+
+      btn.appendChild(letter);
+      btn.appendChild(text);
+
+      btn.addEventListener("click", () => {
+        if (card.classList.contains("answered")) return;
+
+        card.classList.add("answered");
+        answeredCount++;
+
+        optionButtons.forEach(b => {
+          b.disabled = true;
+        });
+
+        if (optIndex === item.answer) {
+          btn.classList.add("correct");
+          correctCount++;
+        } else {
+          btn.classList.add("wrong");
+          optionButtons[item.answer].classList.add("correct");
+          wrongCount++;
+        }
+
+        updateStats();
+      });
+
+      optionButtons.push(btn);
+      optionsList.appendChild(btn);
+
+    });
+
+    card.appendChild(optionsList);
+    quizList.appendChild(card);
+
+  });
+
+  detailContent.appendChild(quizList);
+  detailContent.appendChild(summarySlot);
 
 }
 
@@ -809,12 +1329,17 @@ function openSubject(subject) {
 
 /* OPEN CHAPTER */
 
-function openChapter(chapter) {
+function openChapter(chapter, chapterIndex) {
 
-  renderChapterDetail(chapter, currentSubject);
+  renderChapterDetail(chapter, currentSubject, chapterIndex);
 
   history.pushState(
-    { page: "detailPage", subjectId: currentSubject.id, chapter: chapter },
+    {
+      page: "detailPage",
+      subjectId: currentSubject.id,
+      chapter: chapter,
+      chapterIndex: chapterIndex
+    },
     ""
   );
 
@@ -870,7 +1395,10 @@ window.addEventListener("popstate", (event) => {
     const subject = subjects.find(s => s.id === state.subjectId);
     if (subject) {
       currentSubject = subject;
-      renderChapterDetail(state.chapter, subject);
+      const idx = typeof state.chapterIndex === "number"
+        ? state.chapterIndex
+        : subject.chapters.indexOf(state.chapter);
+      renderChapterDetail(state.chapter, subject, idx);
       showPage("detailPage");
     } else {
       showPage("homePage");
