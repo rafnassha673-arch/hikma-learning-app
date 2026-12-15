@@ -1,0 +1,13 @@
+
+{
+  "name": "HIKMA — A Learning App for Class 6",
+  "short_name": "HIKMA",
+  "description": "Class 6 Madrasa Annual Exam Question Bank",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#123C2A",
+  "background_color": "#F8F7F2",
+  "icons": []
+}
