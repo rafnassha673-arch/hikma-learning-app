@@ -1,16 +1,25 @@
-const CACHE_NAME = "hikma-cache-v1";
+const CACHE_NAME = "hikma-cache-v2";
 
 const APP_FILES = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./fiqh.js",
+  "./tareekh.js",
+  "./durus.js",
+  "./tajweed.js",
+  "./lisan.js",
   "./hikma-icon-192.png",
   "./hikma-icon-512.png"
 ];
 
 self.addEventListener("install", event => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES))
+    caches.open(CACHE_NAME).then(cache =>
+      Promise.all(
+        APP_FILES.map(file => cache.add(file).catch(() => {}))
+      )
+    )
   );
   self.skipWaiting();
 });
@@ -37,14 +46,17 @@ self.addEventListener("fetch", event => {
 
   if (requestUrl.origin !== self.location.origin) return;
 
+  /* HTML പേജുകൾക്ക് Network-First */
   if (event.request.mode === "navigate") {
     event.respondWith(
       fetch(event.request)
         .then(response => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache =>
-            cache.put("./index.html", copy)
-          );
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache =>
+              cache.put("./index.html", copy)
+            );
+          }
           return response;
         })
         .catch(() => caches.match("./index.html"))
@@ -52,6 +64,28 @@ self.addEventListener("fetch", event => {
     return;
   }
 
+  /* Question Bank JS ഫയലുകൾക്ക് Network-First (പുതിയ ചോദ്യങ്ങൾ ഉടൻ കിട്ടാൻ) */
+  if (
+    requestUrl.pathname.endsWith(".js") &&
+    !requestUrl.pathname.endsWith("service-worker.js")
+  ) {
+    event.respondWith(
+      fetch(event.request)
+        .then(response => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then(cache =>
+              cache.put(event.request, copy)
+            );
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  /* ഐക്കണുകൾക്കും മറ്റ് ഫയലുകൾക്കും Cache-First */
   event.respondWith(
     caches.match(event.request).then(cachedResponse =>
       cachedResponse ||
