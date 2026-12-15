@@ -1,1 +1,797 @@
 
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173D2B">
+
+<title>HIKMA | Class 6 Learning App</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #173D2B;
+  --primary-light: #E8EFE9;
+  --background: #F7F8F5;
+  --surface: #FFFFFF;
+  --text: #202720;
+  --muted: #7C847D;
+  --border: #E8EBE6;
+  --radius: 18px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Inter', 'Noto Sans Malayalam', sans-serif;
+  background: var(--background);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.app {
+  width: 100%;
+  max-width: 600px;
+  min-height: 100vh;
+  margin: auto;
+  background: var(--background);
+}
+
+/* HEADER */
+
+.header {
+  padding: 28px 22px 24px;
+  background: var(--primary);
+  color: white;
+  border-radius: 0 0 28px 28px;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.08);
+}
+
+.brand-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.brand-name {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.brand-subtitle {
+  font-size: 10px;
+  letter-spacing: 1.1px;
+  opacity: 0.65;
+  margin-top: 4px;
+}
+
+.header-tag {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 8px 11px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.10);
+  color: #E5EDE6;
+}
+
+.welcome {
+  margin-top: 30px;
+}
+
+.welcome h1 {
+  font-family: 'Noto Sans Malayalam', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.welcome p {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 5px;
+}
+
+/* MAIN CONTENT */
+
+.main {
+  padding: 25px 20px 35px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+}
+
+.section-heading h2 {
+  font-family: 'Noto Sans Malayalam', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.section-count {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* SUBJECT CARDS */
+
+.subject-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.subject-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  padding: 17px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: left;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.subject-card:active {
+  transform: scale(0.985);
+}
+
+.subject-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.subject-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.subject-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.subject-info h3 {
+  font-family: 'Noto Sans Malayalam', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.subject-info p {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 5px;
+  letter-spacing: 0.5px;
+}
+
+.subject-arrow {
+  color: #A5ACA5;
+  flex-shrink: 0;
+}
+
+.subject-arrow svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* CHAPTER PAGE */
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 0;
+  margin-bottom: 22px;
+}
+
+.back-button svg {
+  width: 19px;
+  height: 19px;
+}
+
+.chapter-header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 22px 18px;
+  margin-bottom: 22px;
+}
+
+.chapter-header .eyebrow {
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  margin-bottom: 10px;
+}
+
+.chapter-header h2 {
+  font-family: 'Noto Sans Malayalam', sans-serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.chapter-header p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.chapter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chapter-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px;
+  border-radius: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  text-align: left;
+}
+
+.chapter-number {
+  width: 37px;
+  height: 37px;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.chapter-title {
+  flex: 1;
+  min-width: 0;
+  font-family: 'Noto Sans Malayalam', 'Noto Naskh Arabic', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.chapter-title.arabic {
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 17px;
+  direction: rtl;
+  text-align: right;
+}
+
+.chapter-card svg {
+  width: 17px;
+  height: 17px;
+  color: #A5ACA5;
+  flex-shrink: 0;
+}
+
+/* CHAPTER DETAIL */
+
+.detail-box {
+  padding: 24px 18px;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.detail-box .detail-icon {
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+
+.detail-box h2 {
+  font-family: 'Noto Sans Malayalam', sans-serif;
+  font-size: 19px;
+  line-height: 1.8;
+}
+
+.detail-box p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+  line-height: 1.8;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  padding: 25px 15px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.footer strong {
+  color: var(--primary);
+  letter-spacing: 1.5px;
+}
+
+@media (min-width: 600px) {
+  .header {
+    border-radius: 0 0 30px 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- HEADER -->
+
+<header class="header">
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 5.5C6.5 4 9.5 5 12 7v14c-2.5-2-5.5-3-9-1.5z"/>
+          <path d="M21 5.5C17.5 4 14.5 5 12 7v14c2.5-2 5.5-3 9-1.5z"/>
+        </svg>
+      </div>
+
+      <div>
+        <div class="brand-name">HIKMA</div>
+        <div class="brand-subtitle">LEARNING APP</div>
+      </div>
+    </div>
+
+    <div class="header-tag">CLASS 06</div>
+  </div>
+
+  <div class="welcome">
+    <h1>പഠിക്കാം, മുന്നേറാം.</h1>
+    <p>A Learning App for Class 6</p>
+  </div>
+</header>
+
+<!-- HOME PAGE -->
+
+<main class="main">
+
+<section id="homePage" class="page active">
+
+  <div class="section-heading">
+    <h2>വിഷയങ്ങൾ</h2>
+    <span class="section-count">05 SUBJECTS</span>
+  </div>
+
+  <div class="subject-list" id="subjectList"></div>
+
+</section>
+
+<!-- CHAPTER PAGE -->
+
+<section id="chapterPage" class="page">
+
+  <button class="back-button" onclick="goHome()">
+    <svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 18l-6-6 6-6"/>
+    </svg>
+    വിഷയങ്ങളിലേക്ക്
+  </button>
+
+  <div class="chapter-header">
+    <div class="eyebrow">HIKMA / CLASS 06</div>
+    <h2 id="subjectTitle"></h2>
+    <p id="chapterCount"></p>
+  </div>
+
+  <div class="chapter-list" id="chapterList"></div>
+
+</section>
+
+<!-- CHAPTER DETAIL PAGE -->
+
+<section id="detailPage" class="page">
+
+  <button class="back-button" onclick="goChapters()">
+    <svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 18l-6-6 6-6"/>
+    </svg>
+    അധ്യായങ്ങളിലേക്ക്
+  </button>
+
+  <div class="detail-box">
+
+    <div class="detail-icon">
+      <svg width="42" height="42" viewBox="0 0 24 24"
+        fill="none" stroke="currentColor"
+        stroke-width="1.5" stroke-linecap="round"
+        stroke-linejoin="round">
+        <path d="M4 4.5h16v15H4z"/>
+        <path d="M8 9h8M8 12h8M8 15h5"/>
+      </svg>
+    </div>
+
+    <h2 id="detailTitle"></h2>
+
+    <p>
+      ഈ അധ്യായത്തിലെ Question Bank
+      പിന്നീട് ഇവിടെ ചേർക്കുന്നതാണ്.
+    </p>
+
+    <p>
+      Questions & Answers coming soon.
+    </p>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer class="footer">
+  <strong>HIKMA</strong>
+  <p>A Learning App for Class 6</p>
+</footer>
+
+</div>
+
+<script>
+
+/* SUBJECT DATA */
+
+const subjects = [
+
+{
+  id: "fiqh",
+  name: "ഫിഖ്ഹ്",
+  english: "FIQH",
+  icon: "book",
+  chapters: [
+    "ستر العورة",
+    "استقبال القبلة",
+    "القصر والجمع",
+    "صلاة الوتر والتهجد",
+    "صلاة التراويح",
+    "سجود السهو",
+    "سجود التلاوة والشكر",
+    "صلاة الجنازة",
+    "الصوم",
+    "مبطلات الصوم",
+    "الامساك والكفارة",
+    "سنن الصوم",
+    "صوم التطوع",
+    "زكاة الفطر",
+    "الحج والعمرة"
+  ]
+},
+
+{
+  id: "tareekh",
+  name: "താരീഖ്",
+  english: "TAREEKH",
+  icon: "landmark",
+  chapters: [
+    "കൂടിയാലോചന",
+    "അബൂബക്കർ (റ)ന്റെ ഖിലാഫത്ത്",
+    "നീതിമാനായ ഭരണാധികാരി",
+    "ഉമർ (റ)ൻ്റെ ഖിലാഫത്ത്",
+    "ഉദാരനായ ഖലീഫ",
+    "ഉസ്മാൻ (റ) ന്റെ വഫാത്ത്",
+    "വിജ്ഞാന നഗരത്തിന്റെ വാതിൽ",
+    "അൽ ഖവാരിജ്",
+    "ഇസ്ലാമിക ഖിലാഫത്ത്",
+    "അൽ അഷറത്തുൽ മുബഷറ",
+    "അബ്ദുറഹ്മാൻ ബിൻ ഔഫ്",
+    "സഅദ് ബിനു അബീ വഖാസ്",
+    "താബിഉകൾ"
+  ]
+},
+
+{
+  id: "durus",
+  name: "ദുറൂസുൽ ഇഹ്സാൻ",
+  english: "DURUSUL IHSAN",
+  icon: "heart",
+  chapters: [
+    "خير الامة",
+    "اشد حبا لله (حب الله)",
+    "ولله الاسماء الحسنى (اسماء الحسنى)",
+    "المعجزة",
+    "انا اتيك به (الكرامة)",
+    "احبو اهل بيتي (حب اهل بيت النبي)",
+    "وابتغوا اليه الوسيلة (التوسل)",
+    "وبالوالدين احسانا (بر الوالدين)",
+    "من لا يرحم لا يرحم (رحمة)",
+    "وانك لعلى خلق عظيم (حسن الخلق)",
+    "كونوا مع الصادقين (مصاحبه اهل الخير)",
+    "البدعة (السنة والبدعة)",
+    "الدنيا مزرعة الاخرة (الاعراض عن اللغو)"
+  ]
+},
+
+{
+  id: "tajweed",
+  name: "തജ്‌വീദ്",
+  english: "TAJWEED",
+  icon: "quran",
+  chapters: [
+    "فضائل تلاوة القران وحفظه",
+    "تحسين التلاوة",
+    "احكام النون الساكنة والتنوين",
+    "الاظهار والادغام",
+    "الاقلاب والاخفاء",
+    "المدود -١",
+    "المدود- ٢",
+    "المدود- ٣",
+    "التفخيم والترقيق",
+    "تفخيم الراء",
+    "ترقيق الراء",
+    "الادغام",
+    "الهاءات"
+  ]
+},
+
+{
+  id: "lisan",
+  name: "ലിസാനുൽ ഖുർആൻ",
+  english: "LISANUL QURAN",
+  icon: "language",
+  chapters: [
+    "الكعبة قبلتنا (المعرب والمبني)",
+    "ما حضر نوفل (المثبت والمنفي من الماضي)",
+    "المؤمن لا يكذب (المثبت والمنفي من المضارع)",
+    "احب البلاد الى الله مساجدها (الجار والمجرور)",
+    "محمد رسول الله (المضاف والمضاف اليه)",
+    "قرية جميلة (النعت)",
+    "رب زدني علما وفهما (العطف)",
+    "المجتهد يفوز (تذكير الفعل وتانيثه)",
+    "طريق الى الجنة (ظرف الزمان)",
+    "لا اضيع وقتي (المراجعة)"
+  ]
+}
+
+/* ICONS */
+
+];
+
+const icons = {
+
+book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5C6.5 4 9.5 5 12 7v14c-2.5-2-5.5-3-9-1.5z"/><path d="M21 5.5C17.5 4 14.5 5 12 7v14c2.5-2 5.5-3 9-1.5z"/></svg>`,
+
+landmark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18L12 3z"/><path d="M5 9v9M9 9v9M15 9v9M19 9v9M3 18h18M2 21h20"/></svg>`,
+
+heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>`,
+
+quran: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>`,
+
+language: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>`
+
+};
+
+/* SUBJECT COLORS */
+
+const colors = [
+  {bg:"#E8EFE9", color:"#315C43"},
+  {bg:"#F1EBDD", color:"#896B3D"},
+  {bg:"#E8EAF3", color:"#4C5687"},
+  {bg:"#F3E7E7", color:"#965454"},
+  {bg:"#E5EEF3", color:"#426E8B"}
+];
+
+/* RENDER HOME */
+
+const subjectList = document.getElementById("subjectList");
+
+subjects.forEach((subject,index) => {
+
+  const color = colors[index];
+
+  const card = document.createElement("button");
+  card.className = "subject-card";
+
+  card.innerHTML = `
+    <div class="subject-icon"
+      style="background:${color.bg};color:${color.color}">
+      ${icons[subject.icon]}
+    </div>
+
+    <div class="subject-info">
+      <h3>${subject.name}</h3>
+      <p>${subject.english} · ${subject.chapters.length} CHAPTERS</p>
+    </div>
+
+    <div class="subject-arrow">
+      <svg viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18l6-6-6-6"/>
+      </svg>
+    </div>
+  `;
+
+  card.addEventListener("click", () => {
+    openSubject(subject);
+  });
+
+  subjectList.appendChild(card);
+
+});
+
+/* PAGE NAVIGATION */
+
+function showPage(pageId) {
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(pageId).classList.add("active");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+let currentSubject = null;
+
+/* OPEN SUBJECT */
+
+function openSubject(subject) {
+
+  currentSubject = subject;
+
+  document.getElementById("subjectTitle").textContent =
+    subject.name;
+
+  document.getElementById("chapterCount").textContent =
+    subject.chapters.length + " അധ്യായങ്ങൾ";
+
+  const chapterList = document.getElementById("chapterList");
+
+  chapterList.innerHTML = "";
+
+  subject.chapters.forEach((chapter,index) => {
+
+    const card = document.createElement("button");
+    card.className = "chapter-card";
+
+    const number = document.createElement("div");
+    number.className = "chapter-number";
+    number.textContent = String(index + 1).padStart(2,"0");
+
+    const title = document.createElement("div");
+    title.className = "chapter-title";
+
+    if (subject.id !== "tareekh") {
+      title.classList.add("arabic");
+      title.dir = "rtl";
+    }
+
+    title.textContent = chapter;
+
+    const arrow = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "svg"
+    );
+
+    arrow.setAttribute("viewBox","0 0 24 24");
+    arrow.setAttribute("fill","none");
+    arrow.setAttribute("stroke","currentColor");
+    arrow.setAttribute("stroke-width","1.8");
+    arrow.setAttribute("stroke-linecap","round");
+    arrow.setAttribute("stroke-linejoin","round");
+
+    arrow.innerHTML = `<path d="M9 18l6-6-6-6"/>`;
+
+    card.appendChild(number);
+    card.appendChild(title);
+    card.appendChild(arrow);
+
+    card.addEventListener("click",() => {
+      openChapter(chapter);
+    });
+
+    chapterList.appendChild(card);
+
+  });
+
+  showPage("chapterPage");
+
+}
+
+/* OPEN CHAPTER */
+
+function openChapter(chapter) {
+
+  document.getElementById("detailTitle").textContent =
+    chapter;
+
+  showPage("detailPage");
+
+}
+
+/* BACK BUTTONS */
+
+function goHome() {
+  showPage("homePage");
+}
+
+function goChapters() {
+  showPage("chapterPage");
+}
+
+</script>
+
+</body>
+</html>
