@@ -28,6 +28,9 @@
   --wrong-bg: #FDECEC;
   --wrong-border: #C62828;
   --wrong-text: #8E1B1B;
+  --partial-bg: #FFF7E0;
+  --partial-border: #C98A00;
+  --partial-text: #7A5200;
 }
 
 * {
@@ -44,8 +47,11 @@ body {
   min-height: 100vh;
 }
 
-button {
+button, textarea {
   font: inherit;
+}
+
+button {
   cursor: pointer;
 }
 
@@ -446,7 +452,7 @@ button {
 .quiz-pills {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
 }
 
@@ -464,6 +470,12 @@ button {
   background: var(--correct-bg);
   color: var(--correct-text);
   border-color: #C8E6C9;
+}
+
+.stat-pill.partial {
+  background: var(--partial-bg);
+  color: var(--partial-text);
+  border-color: #FFE082;
 }
 
 .stat-pill.wrong {
@@ -500,6 +512,17 @@ button {
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 18px 16px;
+}
+
+.q-type-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 3px 9px;
+  border-radius: 20px;
+  margin-bottom: 10px;
 }
 
 .question-row {
@@ -584,8 +607,20 @@ button {
   cursor: default;
 }
 
-.quiz-card.answered .option-btn:not(.correct):not(.wrong) {
-  opacity: 0.58;
+.quiz-card.answered .option-btn:not(.correct):not(.wrong):not(.missed) {
+  opacity: 0.55;
+}
+
+.option-btn.selected {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.option-btn.selected .option-letter {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
 }
 
 .option-btn.correct {
@@ -614,6 +649,150 @@ button {
   color: #FFFFFF;
 }
 
+.option-btn.missed {
+  background: var(--partial-bg);
+  border: 1.5px dashed var(--correct-border);
+  color: var(--correct-text);
+  opacity: 1;
+}
+
+.option-btn.missed .option-letter {
+  background: var(--correct-bg);
+  border-color: var(--correct-border);
+  color: var(--correct-text);
+}
+
+.missed-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--correct-text);
+  background: var(--correct-bg);
+  padding: 2px 7px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+/* TEXT ANSWER INPUT */
+
+.text-answer-area {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.answer-input {
+  width: 100%;
+  min-height: 76px;
+  padding: 12px 13px;
+  border-radius: 13px;
+  border: 1.5px solid var(--border);
+  background: #FAFBF9;
+  font-family: 'Noto Sans Malayalam', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--text);
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.answer-input:focus {
+  border-color: var(--primary);
+  background: var(--surface);
+}
+
+.answer-input:disabled {
+  opacity: 0.85;
+  background: #F4F6F3;
+}
+
+.check-btn {
+  align-self: flex-start;
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: none;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: opacity 0.15s ease, transform 0.12s ease;
+}
+
+.check-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.check-btn:disabled {
+  display: none;
+}
+
+.multi-check-wrap {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inline-warning {
+  font-size: 11.5px;
+  color: var(--wrong-text);
+  display: none;
+}
+
+.inline-warning.show {
+  display: block;
+}
+
+/* FEEDBACK BOX */
+
+.feedback-box {
+  margin-top: 12px;
+  padding: 13px 14px;
+  border-radius: 13px;
+  font-family: 'Noto Sans Malayalam', sans-serif;
+  font-size: 12.5px;
+  line-height: 1.7;
+  display: none;
+}
+
+.feedback-box.show {
+  display: block;
+}
+
+.feedback-box.correct {
+  background: var(--correct-bg);
+  border: 1px solid #C8E6C9;
+  color: var(--correct-text);
+}
+
+.feedback-box.partial {
+  background: var(--partial-bg);
+  border: 1px solid #FFE082;
+  color: var(--partial-text);
+}
+
+.feedback-box.wrong {
+  background: var(--wrong-bg);
+  border: 1px solid #FFCDD2;
+  color: var(--wrong-text);
+}
+
+.feedback-status {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.feedback-model {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  color: var(--text);
+}
+
+.feedback-model strong {
+  color: var(--primary);
+}
+
 /* QUIZ SUMMARY */
 
 .quiz-summary {
@@ -632,7 +811,7 @@ button {
 }
 
 .quiz-summary .summary-score {
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 700;
   margin-top: 6px;
 }
@@ -936,7 +1115,28 @@ const colors = [
   {bg:"#E5EEF3", color:"#426E8B"}
 ];
 
-const optionLetters = ["A", "B", "C", "D"];
+const optionLetters = ["A", "B", "C", "D", "E", "F"];
+
+/* TEXT NORMALIZATION FOR WRITTEN ANSWERS */
+
+function normalizeText(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/[\u200c\u200d]/g, "")
+    .replace(/ൺ/g, "ണ്")
+    .replace(/ൻ/g, "ന്")
+    .replace(/ർ/g, "ര്")
+    .replace(/ൽ/g, "ല്")
+    .replace(/ൾ/g, "ള്")
+    .replace(/[.,!?()\[\]"'‘’“”:;–—\-/]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function formatScore(num) {
+  const rounded = Math.round(num * 10) / 10;
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+}
 
 /* RENDER HOME */
 
@@ -1122,8 +1322,10 @@ function renderChapterDetail(chapter, subject, chapterIndex) {
   /* QUIZ STATE */
 
   let correctCount = 0;
+  let partialCount = 0;
   let wrongCount = 0;
   let answeredCount = 0;
+  let earnedScore = 0;
   const totalQuestions = questions.length;
 
   /* QUIZ HEADER */
@@ -1157,12 +1359,18 @@ function renderChapterDetail(chapter, subject, chapterIndex) {
   correctPill.className = "stat-pill correct";
   correctPill.textContent = "ശരി: 0";
 
+  const partialPill = document.createElement("span");
+  partialPill.className = "stat-pill partial";
+  partialPill.style.display = "none";
+  partialPill.textContent = "ഭാഗികം: 0";
+
   const wrongPill = document.createElement("span");
   wrongPill.className = "stat-pill wrong";
   wrongPill.textContent = "തെറ്റ്: 0";
 
   pills.appendChild(totalPill);
   pills.appendChild(correctPill);
+  pills.appendChild(partialPill);
   pills.appendChild(wrongPill);
 
   const resetBtn = document.createElement("button");
@@ -1192,8 +1400,13 @@ function renderChapterDetail(chapter, subject, chapterIndex) {
     correctPill.textContent = `ശരി: ${correctCount}`;
     wrongPill.textContent = `തെറ്റ്: ${wrongCount}`;
 
+    if (partialCount > 0) {
+      partialPill.style.display = "inline-block";
+      partialPill.textContent = `ഭാഗികം: ${partialCount}`;
+    }
+
     if (answeredCount === totalQuestions) {
-      const percent = Math.round((correctCount / totalQuestions) * 100);
+      const percent = Math.round((earnedScore / totalQuestions) * 100);
       let message = "നന്നായി ശ്രമിച്ചു! ഒന്നുകൂടി പരിശീലിക്കൂ.";
       if (percent >= 90) {
         message = "അടിപൊളി! എല്ലാ കാര്യങ്ങളും കൃത്യമായി പഠിച്ചിട്ടുണ്ട്.";
@@ -1211,7 +1424,7 @@ function renderChapterDetail(chapter, subject, chapterIndex) {
 
       const score = document.createElement("div");
       score.className = "summary-score";
-      score.textContent = `${correctCount} / ${totalQuestions} (${percent}%)`;
+      score.textContent = `${formatScore(earnedScore)} / ${totalQuestions} (${percent}%)`;
 
       const msg = document.createElement("div");
       msg.className = "summary-msg";
@@ -1235,8 +1448,21 @@ function renderChapterDetail(chapter, subject, chapterIndex) {
 
   questions.forEach((item, qIndex) => {
 
+    const qType = item.type || "mcq";
     const card = document.createElement("div");
     card.className = "quiz-card";
+
+    if (qType === "text") {
+      const tag = document.createElement("span");
+      tag.className = "q-type-tag";
+      tag.textContent = "ഉത്തരം എഴുതുക";
+      card.appendChild(tag);
+    } else if (qType === "multi") {
+      const tag = document.createElement("span");
+      tag.className = "q-type-tag";
+      tag.textContent = "ശരിയായവ (✓) മാർക്ക് ചെയ്യുക";
+      card.appendChild(tag);
+    }
 
     const qRow = document.createElement("div");
     qRow.className = "question-row";
@@ -1253,56 +1479,296 @@ function renderChapterDetail(chapter, subject, chapterIndex) {
     qRow.appendChild(qText);
     card.appendChild(qRow);
 
-    const optionsList = document.createElement("div");
-    optionsList.className = "options-list";
+    /* TYPE 1: MCQ (DEFAULT) */
 
-    const optionButtons = [];
+    if (qType === "mcq") {
+      const optionsList = document.createElement("div");
+      optionsList.className = "options-list";
+      const optionButtons = [];
 
-    item.options.forEach((optText, optIndex) => {
+      item.options.forEach((optText, optIndex) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
 
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "option-btn";
+        const letter = document.createElement("span");
+        letter.className = "option-letter";
+        letter.textContent = optionLetters[optIndex] || String(optIndex + 1);
 
-      const letter = document.createElement("span");
-      letter.className = "option-letter";
-      letter.textContent = optionLetters[optIndex];
+        const text = document.createElement("span");
+        text.className = "option-text";
+        text.textContent = optText;
 
-      const text = document.createElement("span");
-      text.className = "option-text";
-      text.textContent = optText;
+        btn.appendChild(letter);
+        btn.appendChild(text);
 
-      btn.appendChild(letter);
-      btn.appendChild(text);
+        btn.addEventListener("click", () => {
+          if (card.classList.contains("answered")) return;
 
-      btn.addEventListener("click", () => {
-        if (card.classList.contains("answered")) return;
+          card.classList.add("answered");
+          answeredCount++;
 
-        card.classList.add("answered");
-        answeredCount++;
+          optionButtons.forEach(b => {
+            b.disabled = true;
+          });
 
-        optionButtons.forEach(b => {
-          b.disabled = true;
+          if (optIndex === item.answer) {
+            btn.classList.add("correct");
+            correctCount++;
+            earnedScore += 1;
+          } else {
+            btn.classList.add("wrong");
+            optionButtons[item.answer].classList.add("correct");
+            wrongCount++;
+          }
+
+          updateStats();
         });
 
-        if (optIndex === item.answer) {
-          btn.classList.add("correct");
+        optionButtons.push(btn);
+        optionsList.appendChild(btn);
+      });
+
+      card.appendChild(optionsList);
+    }
+
+    /* TYPE 2: WRITTEN ANSWER */
+
+    if (qType === "text") {
+      const area = document.createElement("div");
+      area.className = "text-answer-area";
+
+      const textarea = document.createElement("textarea");
+      textarea.className = "answer-input";
+      textarea.placeholder = "ഇവിടെ ഉത്തരം എഴുതുക...";
+
+      const warning = document.createElement("div");
+      warning.className = "inline-warning";
+      warning.textContent = "ദയവായി ഉത്തരം എഴുതിയ ശേഷം പരിശോധിക്കുക.";
+
+      const checkBtn = document.createElement("button");
+      checkBtn.type = "button";
+      checkBtn.className = "check-btn";
+      checkBtn.textContent = "പരിശോധിക്കുക";
+
+      const feedback = document.createElement("div");
+      feedback.className = "feedback-box";
+
+      checkBtn.addEventListener("click", () => {
+        if (card.classList.contains("answered")) return;
+
+        const raw = textarea.value.trim();
+        if (!raw) {
+          warning.classList.add("show");
+          textarea.focus();
+          return;
+        }
+
+        warning.classList.remove("show");
+        card.classList.add("answered");
+        textarea.disabled = true;
+        checkBtn.disabled = true;
+        answeredCount++;
+
+        const normInput = normalizeText(raw);
+        const normNoSpace = normInput.replace(/\s+/g, "");
+        const groups = item.keywordGroups || [];
+        let matched = 0;
+
+        groups.forEach(variants => {
+          const isMatched = variants.some(v => {
+            const nv = normalizeText(v);
+            const nvNoSpace = nv.replace(/\s+/g, "");
+            return nv && (normInput.includes(nv) || normNoSpace.includes(nvNoSpace));
+          });
+          if (isMatched) matched++;
+        });
+
+        const ratio = groups.length > 0 ? matched / groups.length : 0;
+        const percent = Math.round(ratio * 100);
+        const points = Math.round(ratio * 100) / 100;
+        earnedScore += points;
+
+        let statusClass = "wrong";
+        let statusLabel = `ശരിയല്ല · യോജിപ്പ് ${percent}% (${formatScore(points)} / 1 മാർക്ക്)`;
+
+        if (percent === 100) {
+          statusClass = "correct";
+          statusLabel = `മുഴുവൻ ശരി! · യോജിപ്പ് 100% (1 / 1 മാർക്ക്)`;
           correctCount++;
+        } else if (percent >= 40) {
+          statusClass = "partial";
+          statusLabel = `ഭാഗികമായി ശരി · യോജിപ്പ് ${percent}% (${formatScore(points)} / 1 മാർക്ക്)`;
+          partialCount++;
         } else {
-          btn.classList.add("wrong");
-          optionButtons[item.answer].classList.add("correct");
           wrongCount++;
         }
+
+        feedback.className = `feedback-box show ${statusClass}`;
+
+        const statusDiv = document.createElement("div");
+        statusDiv.className = "feedback-status";
+        statusDiv.textContent = statusLabel;
+
+        const modelDiv = document.createElement("div");
+        modelDiv.className = "feedback-model";
+        const strong = document.createElement("strong");
+        strong.textContent = "ശരിയുത്തരം: ";
+        modelDiv.appendChild(strong);
+        modelDiv.appendChild(document.createTextNode(item.sampleAnswer || ""));
+
+        feedback.innerHTML = "";
+        feedback.appendChild(statusDiv);
+        feedback.appendChild(modelDiv);
 
         updateStats();
       });
 
-      optionButtons.push(btn);
-      optionsList.appendChild(btn);
+      area.appendChild(textarea);
+      area.appendChild(warning);
+      area.appendChild(checkBtn);
+      area.appendChild(feedback);
+      card.appendChild(area);
+    }
 
-    });
+    /* TYPE 3: MULTI-SELECT (TICK CORRECT ONES) */
 
-    card.appendChild(optionsList);
+    if (qType === "multi") {
+      const optionsList = document.createElement("div");
+      optionsList.className = "options-list";
+      const optionButtons = [];
+      const selectedSet = new Set();
+
+      item.options.forEach((optText, optIndex) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+
+        const box = document.createElement("span");
+        box.className = "option-letter";
+        box.textContent = "";
+
+        const text = document.createElement("span");
+        text.className = "option-text";
+        text.textContent = optText;
+
+        btn.appendChild(box);
+        btn.appendChild(text);
+
+        btn.addEventListener("click", () => {
+          if (card.classList.contains("answered")) return;
+          warning.classList.remove("show");
+
+          if (selectedSet.has(optIndex)) {
+            selectedSet.delete(optIndex);
+            btn.classList.remove("selected");
+            box.textContent = "";
+          } else {
+            selectedSet.add(optIndex);
+            btn.classList.add("selected");
+            box.textContent = "✓";
+          }
+        });
+
+        optionButtons.push({ btn, box });
+        optionsList.appendChild(btn);
+      });
+
+      const checkWrap = document.createElement("div");
+      checkWrap.className = "multi-check-wrap";
+
+      const warning = document.createElement("div");
+      warning.className = "inline-warning";
+      warning.textContent = "കുറഞ്ഞത് ഒരു ഓപ്ഷനെങ്കിലും മാർക്ക് ചെയ്യുക.";
+
+      const checkBtn = document.createElement("button");
+      checkBtn.type = "button";
+      checkBtn.className = "check-btn";
+      checkBtn.textContent = "പരിശോധിക്കുക";
+
+      const feedback = document.createElement("div");
+      feedback.className = "feedback-box";
+
+      checkBtn.addEventListener("click", () => {
+        if (card.classList.contains("answered")) return;
+
+        if (selectedSet.size === 0) {
+          warning.classList.add("show");
+          return;
+        }
+
+        warning.classList.remove("show");
+        card.classList.add("answered");
+        checkBtn.disabled = true;
+        answeredCount++;
+
+        const correctSet = new Set(item.answers || []);
+        let hits = 0;
+        let wrongPicks = 0;
+
+        optionButtons.forEach(({ btn, box }, idx) => {
+          btn.disabled = true;
+          btn.classList.remove("selected");
+
+          const isSelected = selectedSet.has(idx);
+          const isCorrect = correctSet.has(idx);
+
+          if (isSelected && isCorrect) {
+            btn.classList.add("correct");
+            box.textContent = "✓";
+            hits++;
+          } else if (isSelected && !isCorrect) {
+            btn.classList.add("wrong");
+            box.textContent = "✕";
+            wrongPicks++;
+          } else if (!isSelected && isCorrect) {
+            btn.classList.add("missed");
+            box.textContent = "✓";
+            const missedTag = document.createElement("span");
+            missedTag.className = "missed-tag";
+            missedTag.textContent = "ശരിയുത്തരം";
+            btn.appendChild(missedTag);
+          } else {
+            box.textContent = "";
+          }
+        });
+
+        const rawRatio = correctSet.size > 0
+          ? Math.max(0, (hits - wrongPicks) / correctSet.size)
+          : 0;
+        const percent = Math.round(rawRatio * 100);
+        const points = Math.round(rawRatio * 100) / 100;
+        earnedScore += points;
+
+        let statusClass = "wrong";
+        let statusLabel = `ശരിയല്ല · ${percent}% (${formatScore(points)} / 1 മാർക്ക്)`;
+
+        if (hits === correctSet.size && wrongPicks === 0) {
+          statusClass = "correct";
+          statusLabel = `മുഴുവൻ ശരി! · 100% (1 / 1 മാർക്ക്)`;
+          correctCount++;
+        } else if (percent >= 40) {
+          statusClass = "partial";
+          statusLabel = `ഭാഗികമായി ശരി · ${percent}% (${formatScore(points)} / 1 മാർക്ക്)`;
+          partialCount++;
+        } else {
+          wrongCount++;
+        }
+
+        feedback.className = `feedback-box show ${statusClass}`;
+        feedback.textContent = statusLabel;
+
+        updateStats();
+      });
+
+      checkWrap.appendChild(warning);
+      checkWrap.appendChild(checkBtn);
+
+      card.appendChild(optionsList);
+      card.appendChild(checkWrap);
+      card.appendChild(feedback);
+    }
+
     quizList.appendChild(card);
 
   });
