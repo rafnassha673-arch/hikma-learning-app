@@ -232,10 +232,67 @@ button {
   height: 19px;
 }
 
-/* ABOUT CREATOR SECTION */
+/* ABOUT CREATOR BUTTON & PAGE */
 
-.creator-section {
-  margin-top: 28px;
+.creator-trigger-wrap {
+  margin-top: 22px;
+}
+
+.creator-trigger-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 17px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--primary);
+  text-align: left;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.creator-trigger-btn:active {
+  transform: scale(0.985);
+  background: var(--primary-light);
+}
+
+.creator-trigger-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.creator-trigger-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.creator-trigger-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.creator-trigger-text strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.creator-trigger-text span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
 }
 
 .creator-card {
@@ -258,14 +315,14 @@ button {
 }
 
 .creator-name {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 700;
   color: var(--text);
   line-height: 1.4;
 }
 
 .creator-role {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--primary);
   margin-top: 4px;
@@ -280,7 +337,7 @@ button {
 
 .creator-desc {
   font-family: 'Noto Sans Malayalam', sans-serif;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--text);
   line-height: 1.85;
 }
@@ -999,31 +1056,70 @@ button {
 
   <div class="subject-list" id="subjectList"></div>
 
-  <!-- ABOUT CREATOR -->
+  <!-- ABOUT CREATOR BUTTON -->
 
-  <div class="creator-section">
-    <div class="creator-card">
-      <span class="creator-eyebrow">ABOUT CREATOR</span>
-      <h3 class="creator-name">Muhammed Rafnas Faizy</h3>
-      <p class="creator-role">Usthad at Irshadu Swibyaan Madrasa, Velumbiyam Padam</p>
-
-      <div class="creator-divider"></div>
-
-      <p class="creator-desc">
-        സമസ്ത കേരള ജംഇയ്യത്തുൽ ഉലമയുടെ വിദ്യാഭ്യാസ ബോർഡിന്റെ കീഴിൽ പ്രവർത്തിക്കുന്ന മദ്രസകളിലെ ആറാം ക്ലാസിലെ വിദ്യാർത്ഥികൾക്കുള്ള പഠന സഹായി എന്ന ലക്ഷ്യത്തോടെയാണ് ഈ ആപ്പ് നിർമ്മിച്ചിട്ടുള്ളത്. ഈ സംരംഭം പടച്ചവൻ ഒരു സ്വാലിഹായ കർമ്മമായി സ്വീകരിക്കട്ടെ. ഇത് ആറാം ക്ലാസ് വിദ്യാർത്ഥികൾക്ക് ഉപകാരപ്പെടും എന്ന് പ്രതീക്ഷിക്കുന്നു.
-      </p>
-
-      <p class="creator-feedback">
-        വിദ്യാർത്ഥികളുടെ വിലയേറിയ അഭിപ്രായങ്ങൾ താഴെ കാണുന്ന WhatsApp നമ്പറിൽ അറിയിക്കാവുന്നതാണ്.
-      </p>
-
-      <a class="whatsapp-btn" href="https://wa.me/919745703758" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+  <div class="creator-trigger-wrap">
+    <button type="button" class="creator-trigger-btn" onclick="openCreator()">
+      <div class="creator-trigger-left">
+        <div class="creator-trigger-icon">
+          <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+        </div>
+        <div class="creator-trigger-text">
+          <strong>About Creator</strong>
+          <span>ആപ്പിനെക്കുറിച്ചും ബന്ധപ്പെടാനും</span>
+        </div>
+      </div>
+      <div class="subject-arrow">
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6"/>
         </svg>
-        <span>WhatsApp · 9745703758</span>
-      </a>
-    </div>
+      </div>
+    </button>
+  </div>
+
+</section>
+
+<!-- ABOUT CREATOR PAGE -->
+
+<section id="creatorPage" class="page">
+
+  <button class="back-button" onclick="goHome()">
+    <svg viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 18l-6-6 6-6"/>
+    </svg>
+    ഹോം പേജിലേക്ക്
+  </button>
+
+  <div class="creator-card">
+    <span class="creator-eyebrow">ABOUT CREATOR</span>
+    <h3 class="creator-name">Muhammed Rafnas Faizy</h3>
+    <p class="creator-role">Usthad at Irshadu Swibyaan Madrasa, Velumbiyam Padam</p>
+
+    <div class="creator-divider"></div>
+
+    <p class="creator-desc">
+      സമസ്ത കേരള ജംഇയ്യത്തുൽ ഉലമയുടെ വിദ്യാഭ്യാസ ബോർഡിന്റെ കീഴിൽ പ്രവർത്തിക്കുന്ന മദ്രസകളിലെ ആറാം ക്ലാസിലെ വിദ്യാർത്ഥികൾക്കുള്ള പഠന സഹായി എന്ന ലക്ഷ്യത്തോടെയാണ് ഈ ആപ്പ് നിർമ്മിച്ചിട്ടുള്ളത്. ഈ സംരംഭം പടച്ചവൻ ഒരു സ്വാലിഹായ കർമ്മമായി സ്വീകരിക്കട്ടെ. ഇത് ആറാം ക്ലാസ് വിദ്യാർത്ഥികൾക്ക് ഉപകാരപ്പെടും എന്ന് പ്രതീക്ഷിക്കുന്നു.
+    </p>
+
+    <p class="creator-feedback">
+      വിദ്യാർത്ഥികളുടെ വിലയേറിയ അഭിപ്രായങ്ങൾ താഴെ കാണുന്ന WhatsApp നമ്പറിൽ അറിയിക്കാവുന്നതാണ്.
+    </p>
+
+    <a class="whatsapp-btn" href="https://wa.me/919645703758" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+      </svg>
+      <span>WhatsApp · 9645703758</span>
+    </a>
   </div>
 
 </section>
@@ -1311,6 +1407,13 @@ function showPage(pageId) {
 }
 
 let currentSubject = null;
+
+/* OPEN ABOUT CREATOR */
+
+function openCreator() {
+  history.pushState({ page: "creatorPage" }, "");
+  showPage("creatorPage");
+}
 
 /* RENDER CHAPTER LIST */
 
@@ -1959,6 +2062,11 @@ window.addEventListener("popstate", (event) => {
 
   if (!state || state.page === "homePage") {
     showPage("homePage");
+    return;
+  }
+
+  if (state.page === "creatorPage") {
+    showPage("creatorPage");
     return;
   }
 
