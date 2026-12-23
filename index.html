@@ -47,12 +47,145 @@ body {
   min-height: 100vh;
 }
 
-button, textarea {
+button, textarea, input {
   font: inherit;
 }
 
 button {
   cursor: pointer;
+}
+
+/* LOGIN OVERLAY */
+
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+}
+
+.login-overlay.hidden {
+  display: none;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 390px;
+  background: var(--surface);
+  border-radius: 24px;
+  padding: 30px 22px 26px;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+}
+
+.login-logo {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  background: var(--primary);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-logo svg {
+  width: 30px;
+  height: 30px;
+}
+
+.login-brand {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  color: var(--primary);
+}
+
+.login-sub {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.login-title {
+  font-family: 'Noto Sans Malayalam', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  margin-top: 22px;
+  line-height: 1.6;
+}
+
+.login-desc {
+  font-family: 'Noto Sans Malayalam', sans-serif;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.6;
+}
+
+.login-form {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-input {
+  width: 100%;
+  padding: 14px 15px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: #FAFBF9;
+  font-family: 'Noto Sans Malayalam', 'Inter', sans-serif;
+  font-size: 14.5px;
+  color: var(--text);
+  outline: none;
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.login-input:focus {
+  border-color: var(--primary);
+  background: var(--surface);
+}
+
+.login-error {
+  font-family: 'Noto Sans Malayalam', sans-serif;
+  font-size: 12px;
+  color: var(--wrong-text);
+  display: none;
+}
+
+.login-error.show {
+  display: block;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: none;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-family: 'Noto Sans Malayalam', sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.login-btn:active {
+  transform: scale(0.985);
+}
+
+.login-btn:disabled {
+  opacity: 0.7;
 }
 
 .app {
@@ -135,7 +268,7 @@ button {
 
 .welcome p {
   font-size: 12px;
-  opacity: 0.7;
+  opacity: 0.75;
   margin-top: 5px;
 }
 
@@ -1010,6 +1143,40 @@ button {
 
 <body>
 
+<!-- LOGIN OVERLAY -->
+
+<div id="loginOverlay" class="login-overlay hidden">
+  <div class="login-card">
+    <div class="login-logo">
+      <svg viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.7"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 5.5C6.5 4 9.5 5 12 7v14c-2.5-2-5.5-3-9-1.5z"/>
+        <path d="M21 5.5C17.5 4 14.5 5 12 7v14c2.5-2 5.5-3 9-1.5z"/>
+      </svg>
+    </div>
+
+    <div class="login-brand">HIKMA</div>
+    <div class="login-sub">CLASS 06 LEARNING APP</div>
+
+    <h2 class="login-title">സ്വാഗതം!</h2>
+    <p class="login-desc">പഠനം തുടങ്ങാൻ നിങ്ങളുടെ പേര് താഴെ നൽകുക.</p>
+
+    <form id="loginForm" class="login-form">
+      <input
+        type="text"
+        id="studentNameInput"
+        class="login-input"
+        placeholder="നിങ്ങളുടെ പേര് എഴുതുക..."
+        autocomplete="name"
+        maxlength="60"
+      >
+      <div id="loginError" class="login-error">ദയവായി നിങ്ങളുടെ പേര് എഴുതുക.</div>
+      <button type="submit" id="loginSubmitBtn" class="login-btn">തുടങ്ങാം</button>
+    </form>
+  </div>
+</div>
+
 <div class="app">
 
 <!-- HEADER -->
@@ -1036,8 +1203,8 @@ button {
   </div>
 
   <div class="welcome">
-    <h1>പഠിക്കാം, മുന്നേറാം.</h1>
-    <p>A Learning App for Class 6</p>
+    <h1 id="welcomeGreeting">പഠിക്കാം, മുന്നേറാം.</h1>
+    <p id="welcomeSubtext">A Learning App for Class 6</p>
   </div>
 </header>
 
@@ -1183,6 +1350,77 @@ button {
 <script src="./lisan.js"></script>
 
 <script>
+
+/* LOGIN & GOOGLE SHEET SETUP */
+
+const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbzRVQjkbjxCFH9vppM3Dyq8zLZ46VsfPPz-y9c7ol84lf3CzGoUsqiqvX7zd8K0D-_0pg/exec";
+const STORAGE_NAME_KEY = "hikma_student_name";
+
+const loginOverlay = document.getElementById("loginOverlay");
+const loginForm = document.getElementById("loginForm");
+const studentNameInput = document.getElementById("studentNameInput");
+const loginError = document.getElementById("loginError");
+const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+const welcomeGreeting = document.getElementById("welcomeGreeting");
+const welcomeSubtext = document.getElementById("welcomeSubtext");
+
+function applyStudentGreeting(name) {
+  welcomeGreeting.textContent = `അസ്സലാമു അലൈക്കും, ${name}`;
+  welcomeSubtext.textContent = "പഠിക്കാം, മുന്നേറാം.";
+}
+
+function initLogin() {
+  const savedName = localStorage.getItem(STORAGE_NAME_KEY);
+  if (savedName && savedName.trim()) {
+    applyStudentGreeting(savedName.trim());
+    loginOverlay.classList.add("hidden");
+    document.body.style.overflow = "";
+  } else {
+    loginOverlay.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+}
+
+loginForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = studentNameInput.value.trim();
+
+  if (!name) {
+    loginError.classList.add("show");
+    studentNameInput.focus();
+    return;
+  }
+
+  loginError.classList.remove("show");
+  loginSubmitBtn.disabled = true;
+  loginSubmitBtn.textContent = "കയറുന്നു...";
+
+  localStorage.setItem(STORAGE_NAME_KEY, name);
+  applyStudentGreeting(name);
+
+  /* Send name to Google Sheet in background */
+  fetch(GOOGLE_SHEET_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify({ name: name })
+  }).catch(() => {});
+
+  setTimeout(() => {
+    loginOverlay.classList.add("hidden");
+    document.body.style.overflow = "";
+    loginSubmitBtn.disabled = false;
+    loginSubmitBtn.textContent = "തുടങ്ങാം";
+  }, 350);
+});
+
+studentNameInput.addEventListener("input", () => {
+  if (studentNameInput.value.trim()) {
+    loginError.classList.remove("show");
+  }
+});
+
+initLogin();
 
 /* SUBJECT DATA */
 
