@@ -1364,6 +1364,15 @@ const loginSubmitBtn = document.getElementById("loginSubmitBtn");
 const welcomeGreeting = document.getElementById("welcomeGreeting");
 const welcomeSubtext = document.getElementById("welcomeSubtext");
 
+function sendToGoogleSheet(payload) {
+  fetch(GOOGLE_SHEET_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify(payload)
+  }).catch(() => {});
+}
+
 function applyStudentGreeting(name) {
   welcomeGreeting.textContent = `അസ്സലാമു അലൈക്കും, ${name}`;
   welcomeSubtext.textContent = "പഠിക്കാം, മുന്നേറാം.";
@@ -1398,13 +1407,10 @@ loginForm.addEventListener("submit", (e) => {
   localStorage.setItem(STORAGE_NAME_KEY, name);
   applyStudentGreeting(name);
 
-  /* Send name to Google Sheet in background */
-  fetch(GOOGLE_SHEET_URL, {
-    method: "POST",
-    mode: "no-cors",
-    headers: { "Content-Type": "text/plain" },
-    body: JSON.stringify({ name: name })
-  }).catch(() => {});
+  sendToGoogleSheet({
+    type: "login",
+    name: name
+  });
 
   setTimeout(() => {
     loginOverlay.classList.add("hidden");
@@ -1783,6 +1789,7 @@ function renderChapterDetail(chapter, subject, chapterIndex) {
   let wrongCount = 0;
   let answeredCount = 0;
   let earnedScore = 0;
+  let scoreSent = false;
   const totalQuestions = questions.length;
 
   /* QUIZ HEADER */
@@ -1864,6 +1871,21 @@ function renderChapterDetail(chapter, subject, chapterIndex) {
 
     if (answeredCount === totalQuestions) {
       const percent = Math.round((earnedScore / totalQuestions) * 100);
+      const formattedScore = `${formatScore(earnedScore)} / ${totalQuestions}`;
+
+      if (!scoreSent) {
+        scoreSent = true;
+        const studentName = localStorage.getItem(STORAGE_NAME_KEY) || "Unknown";
+        sendToGoogleSheet({
+          type: "score",
+          name: studentName,
+          subject: subject.name,
+          chapter: chapter,
+          score: `'${formattedScore}`,
+          percent: `${percent}%`
+        });
+      }
+
       let message = "നന്നായി ശ്രമിച്ചു! ഒന്നുകൂടി പരിശീലിക്കൂ.";
       if (percent >= 90) {
         message = "അടിപൊളി! എല്ലാ കാര്യങ്ങളും കൃത്യമായി പഠിച്ചിട്ടുണ്ട്.";
@@ -1881,7 +1903,7 @@ function renderChapterDetail(chapter, subject, chapterIndex) {
 
       const score = document.createElement("div");
       score.className = "summary-score";
-      score.textContent = `${formatScore(earnedScore)} / ${totalQuestions} (${percent}%)`;
+      score.textContent = `${formattedScore} (${percent}%)`;
 
       const msg = document.createElement("div");
       msg.className = "summary-msg";
